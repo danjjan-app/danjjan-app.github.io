@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.clap.danjjan",
+      "sha256_cert_fingerprints": [
+        "3B:3D:58:29:2E:89:DC:87:24:28:21:96:E8:CE:BB:F6:51:8D:56:61:91:0B:1D:8E:96:34:80:AB:7C:03:CE:FC",
+        "39:09:41:E5:6E:56:40:72:7D:A3:3B:EE:E3:09:08:02:0C:AB:6F:A5:52:23:05:A9:65:B1:E6:08:E1:3E:51:3D",
+        "2A:7A:8F:69:72:18:45:E7:35:B2:1D:AC:62:A5:6F:F5:3A:85:C8:F3:03:AB:88:2A:F9:B9:B7:94:A1:65:02:E2"
+      ]
+    }
+  }
+]

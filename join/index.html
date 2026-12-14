@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>단짠 — 공유 가계부 초대</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .actions .button { text-align: center; padding: 14px 18px; font-size: 16px; }
+    .primary { background: var(--brown) !important; color: var(--bg) !important; }
+    button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    .done { color: var(--sub); font-size: 14px; min-height: 1.5em; margin: 8px 0 0; }
+    ol { padding-left: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icon-192.png" alt="단짠 아이콘">
+    <div>
+      <h1>공유 가계부 초대</h1>
+      <div class="sub">단짠 앱에서 함께 쓰기</div>
+    </div>
+  </header>
+
+  <!-- 초대 코드는 주소의 # 뒤에만 있다. 서버로 보내지 않고, 화면에도 보여 주지 않는다 (SPEC 4.6.1) -->
+  <div class="card" id="ok" hidden>
+    <p>상대방이 단짠 공유 가계부에 초대했어요. 아래 버튼을 누르면 앱이 열리고 참여가 시작돼요.</p>
+    <div class="actions">
+      <a class="button primary" id="open" href="#">단짠 앱에서 열기</a>
+      <button class="button" id="copy" type="button">초대 링크 복사</button>
+    </div>
+    <p class="done" id="copied"></p>
+  </div>
+
+  <div class="card" id="broken" hidden>
+    <p>초대 링크가 잘렸어요. 상대방에게 초대 메시지를 다시 받아 주세요.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">앱이 안 열리면</h2>
+    <ol>
+      <li>단짠 앱이 없다면 Play 스토어나 App Store에서 <b>단짠</b>을 검색해 설치하세요.</li>
+      <li>위의 <b>초대 링크 복사</b>를 누르세요.</li>
+      <li>단짠 앱 &gt; 설정 &gt; 함께 쓰기·백업 &gt; <b>초대 받아 참여</b>를 누르면 복사한 초대를 자동으로 찾아요.</li>
+    </ol>
+  </div>
+
+  <footer><a href="../">단짠 홈페이지</a> · <a href="../privacy.html">개인정보 처리방침</a></footer>
+</main>
+<script>
+  (function () {
+    var m = /WOORI-[A-Za-z0-9_-]+/.exec(decodeURIComponent(location.hash || ''));
+    if (!m) { document.getElementById('broken').hidden = false; return; }
+    var code = m[0];
+    var link = location.origin + location.pathname + '#' + code;
+    var android = /Android/i.test(navigator.userAgent);
+    // 안드로이드: 앱이 없으면 Play 스토어로 이어지는 intent 주소. 그 밖: 앱 전용 주소
+    document.getElementById('open').href = android
+      ? 'intent://join?c=' + code + '#Intent;scheme=danjjan;package=com.clap.danjjan;end'
+      : 'danjjan://join?c=' + code;
+    document.getElementById('ok').hidden = false;
+    document.getElementById('copy').addEventListener('click', function () {
+      var done = function () { document.getElementById('copied').textContent = '복사했어요. 앱에서 "초대 받아 참여"를 누르세요.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var t = document.createElement('textarea');
+        t.value = link; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["YZC3MB8X6U.com.clap.danjjan"],
+        "appID": "YZC3MB8X6U.com.clap.danjjan",
+        "components": [{ "/": "/join*" }],
+        "paths": ["/join", "/join/*"]
+      }
+    ]
+  }
+}
